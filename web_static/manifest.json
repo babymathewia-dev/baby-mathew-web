@@ -1,7 +1,7 @@
 {
-  "name": "Baby Mathew IA",
-  "short_name": "Baby Mathew",
-  "description": "Asistente de orientación para padres primerizos, disponible 24/7.",
+  "name": "Bebeteguía.com",
+  "short_name": "Bebeteguía",
+  "description": "Guía con IA para papás en embarazo y con bebés de 0 a 24 meses. Información general; no reemplaza la consulta médica.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
