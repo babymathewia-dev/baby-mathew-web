@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bebeteguia.app",
+      "sha256_cert_fingerprints": [
+        "22:C1:7B:F0:63:5C:CD:98:1B:9F:65:F8:77:51:D1:0A:A1:5A:ED:F9:68:0B:39:65:4D:99:E8:07:83:B4:4A:0B"
+      ]
+    }
+  }
+]
