@@ -56,7 +56,13 @@ BASE_DIR = Path(__file__).parent
 load_dotenv_simple(BASE_DIR / ".env")
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY")
-MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5")
+# Modelo principal. claude-sonnet-4-5 se retiró el 30-nov-2026 (ver documentación de
+# deprecaciones de Anthropic); el valor por defecto es el modelo vigente. Se puede
+# cambiar sin tocar código con la variable de entorno ANTHROPIC_MODEL.
+MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+# Modelo de respaldo: solo se usa si el principal responde "modelo no encontrado"
+# (p. ej. porque se retiró). Vacío = sin respaldo.
+MODEL_FALLBACK = os.environ.get("ANTHROPIC_MODEL_FALLBACK", "claude-opus-5-5")
 # [ANALÍTICA] Modelo pequeño y barato solo para clasificar el tema de cada pregunta.
 CLASSIFIER_MODEL = os.environ.get("CLASSIFIER_MODEL", "claude-haiku-4-5")
 
@@ -2401,22 +2407,38 @@ def chat():
             if usar_busqueda:
                 create_kwargs["tools"] = [WEB_SEARCH_TOOL]
 
-            with anthropic_client.with_options(timeout=55).messages.stream(**create_kwargs) as stream:
-                for texto in stream.text_stream:
-                    reply_text += texto
-                    yield f"data: {json.dumps({'delta': texto})}\n\n"
-                # Si el modelo se quedó sin tokens (max_tokens), la respuesta
-                # termina a media palabra sin que el usuario lo note. Se añade
-                # un cierre explícito para que no parezca un error de la app.
+            # Si el modelo principal ya no existe (404 / "model not found"), se prueba
+            # el de respaldo ANTES de enviar texto al usuario, para que no vea el error.
+            modelos = [MODEL]
+            if MODEL_FALLBACK and MODEL_FALLBACK != MODEL:
+                modelos.append(MODEL_FALLBACK)
+            for idx, modelo in enumerate(modelos):
+                create_kwargs["model"] = modelo
                 try:
-                    if stream.get_final_message().stop_reason == "max_tokens":
-                        nota = ("\n\n_(Mi respuesta quedó demasiado larga y se cortó aquí. "
-                                "Escríbeme \"continúa\" y sigo, o dime qué parte te interesa más.)_")
-                        reply_text += nota
-                        yield f"data: {json.dumps({'delta': nota})}\n\n"
-                        logger.warning("respuesta_truncada_max_tokens")
-                except Exception:
-                    logger.exception("No se pudo revisar stop_reason de la respuesta")
+                    with anthropic_client.with_options(timeout=55).messages.stream(**create_kwargs) as stream:
+                        for texto in stream.text_stream:
+                            reply_text += texto
+                            yield f"data: {json.dumps({'delta': texto})}\n\n"
+                        # Si el modelo se quedó sin tokens (max_tokens), la respuesta
+                        # termina a media palabra sin que el usuario lo note. Se añade
+                        # un cierre explícito para que no parezca un error de la app.
+                        try:
+                            if stream.get_final_message().stop_reason == "max_tokens":
+                                nota = ("\n\n_(Mi respuesta quedó demasiado larga y se cortó aquí. "
+                                        "Escríbeme \"continúa\" y sigo, o dime qué parte te interesa más.)_")
+                                reply_text += nota
+                                yield f"data: {json.dumps({'delta': nota})}\n\n"
+                                logger.warning("respuesta_truncada_max_tokens")
+                        except Exception:
+                            logger.exception("No se pudo revisar stop_reason de la respuesta")
+                    break
+                except (anthropic.NotFoundError, anthropic.BadRequestError) as e_modelo:
+                    es_modelo = isinstance(e_modelo, anthropic.NotFoundError) or "model" in str(e_modelo).lower()
+                    if es_modelo and not reply_text and idx < len(modelos) - 1:
+                        logger.error("modelo_no_disponible modelo=%s -> probando respaldo %s",
+                                     modelo, modelos[idx + 1])
+                        continue
+                    raise
         except anthropic.APITimeoutError:
             logger.warning("Timeout llamando a la API de IA (>55s)")
             yield "data: " + json.dumps({
