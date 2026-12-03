@@ -1,6 +1,7 @@
 # Base de conocimiento — Lactante menor (0 a 6 meses)
 
 Fuentes de referencia: OMS/UNICEF (recomendaciones de lactancia materna exclusiva hasta los 6 meses), Academia Americana de Pediatría (AAP — Safe Sleep guidelines), Asociación Española de Pediatría (AEP), Guías de Práctica Clínica Colombia — Resolución 3280 de 2018 (Minsalud), Ministerio de Salud de Colombia — esquema de vacunación PAI (Lineamientos de gestión y administración PAI 2026), Guías Alimentarias Basadas en Alimentos para mujeres gestantes, madres en período de lactancia y niños y niñas menores de 2 años para Colombia — ICBF (Instituto Colombiano de Bienestar Familiar). AAP (alimentación con fórmula infantil y uso seguro del chupete). CDC (pautas de extracción y conservación de leche materna).
+Sección "Brotes de crecimiento y regresión del sueño" (fuentes consultadas el 2026-12-03): Asociación Española de Pediatría (AEP), portal En Familia, "Crisis de lactancia: los baches durante la lactancia materna" (2019); Health Service Executive de Irlanda (HSE), "Cluster feeding" (revisado el 2026-01-20); Institut national de santé publique du Québec (INSPQ), "Growth spurts" (actualizado el 2026-07-30); Cleveland Clinic, "Infant Sleep Regression: What Parents Need To Know" (2022).
 
 Última revisión de vigencia de fuentes: 2026-10-13.
 
@@ -54,6 +55,36 @@ Fuentes de referencia: OMS/UNICEF (recomendaciones de lactancia materna exclusiv
 - Continuar con alimentos ricos en hierro y calcio; mantener la suplementación que indique el médico si continúa el control posparto.
 - No es necesario evitar alimentos "por si le caen mal al bebé" salvo que se observe una reacción clara y repetida (por ejemplo, con lácteos) — en ese caso, consultar antes de eliminar grupos completos de alimentos.
 - Alcohol y cafeína: se recomienda evitar el alcohol o limitarlo al máximo; si se consume, espaciar la toma. Limitar la cafeína, igual que en el embarazo.
+
+---
+
+## Brotes de crecimiento y regresión del sueño
+
+**Brotes de crecimiento (también llamados "crisis de lactancia" o "baches"):**
+- Son periodos en los que el bebé pide comer más a menudo para cubrir lo que necesita; el cuerpo de la madre responde produciendo más leche. Forman parte natural del ciclo de la lactancia y no indican que falte leche (AEP, HSE, INSPQ).
+- Pueden ocurrir en cualquier momento. Las fuentes señalan épocas más frecuentes: alrededor de los 7-10 días, entre las 3 y las 6 semanas y entre los 3 y 4 meses (INSPQ); la AEP menciona la tercera semana, hacia las 6 semanas y a los 3 meses.
+- Duración: las fuentes no coinciden en un número exacto. HSE e INSPQ hablan de unos pocos días; la AEP indica que en las primeras semanas la demanda intensa dura entre 3-4 días y una semana, y que la de los 3 meses puede extenderse entre 3 semanas y un mes. Es mejor decir que "suele durar unos días, a veces más" y que varía de un bebé a otro.
+- Cómo se ven: pide pecho o tetero con más frecuencia (a veces cada hora, INSPQ), tomas muy seguidas en la tarde-noche que pueden durar 2-3 horas ("cluster feeding", HSE), más inquietud, tirones o llanto al mamar y, hacia los 3 meses, tomas más cortas y distracción (AEP).
+- Señales tranquilizadoras: muchos pañales mojados y sucios y una ganancia de peso estable (HSE). La inquietud por sí sola no significa que el bebé se quede con hambre ni que necesite complemento (HSE, AEP).
+
+**Cómo acompañarlo:**
+- Ofrecer el alimento según sus señales de hambre, sin horario rígido (HSE, AEP). No forzar la toma ni insistir si la rechaza (AEP).
+- Contacto piel con piel, cargarlo, mantenerlo en posición semi-erguida si está inquieto, un ambiente tranquilo y con poca luz, y probar distintas posiciones para alimentarlo (HSE, AEP).
+- Apoyo para la madre o el cuidador: descansar cuando el bebé se calme, comer y beber bien (puede haber más hambre y sed), y pedir ayuda con tareas del hogar (HSE).
+- No cambiar a fórmula ni plantear el destete solo por un brote (AEP). Si hay dudas sobre la lactancia, apoyarse en un consultor de lactancia o en el pediatra.
+
+**Cuándo consultar (criterio de este documento, coherente con la sección de señales de alarma):** si el cambio viene con fiebre, rechazo del alimento, decaimiento, llanto distinto al habitual, pocos pañales mojados o poca ganancia de peso, no atribuirlo a un brote: consultar con el pediatra o seguir el protocolo de señales de alarma. Las dudas sobre cómo está creciendo el bebé corresponden al control de crecimiento y desarrollo.
+
+**Regresión del sueño:**
+- Es una fase temporal en la que un bebé que dormía tramos más largos vuelve a despertarse con más frecuencia (Cleveland Clinic).
+- Por qué ocurre: al inicio el sueño del bebé es desorganizado porque aún no tiene un ritmo día-noche maduro; con el tiempo su sueño se parece más al de un adulto, con fases profundas y ligeras, y el sueño más ligero hace que se despierte con más facilidad (Cleveland Clinic).
+- Cuándo: suele mencionarse hacia los 4 meses, pero la fuente aclara que la investigación no ha mostrado que ocurra a una edad fija en todos los bebés; otras fases pueden coincidir con brotes de crecimiento e hitos del primer año.
+- Duración: suele durar una o dos semanas (Cleveland Clinic).
+- Cómo se ve: más despertares nocturnos, más irritabilidad, siestas más cortas o menos, y más tiempo para dormirse con más llanto a la hora de acostarlo.
+- Antes de atribuirlo a una regresión, descartar otras causas de despertar: hambre, pañal mojado o enfermedad (Cleveland Clinic).
+- Qué ayuda: mantener la rutina corta y tranquila antes de dormir, alimentarlo bien durante el día, acostarlo somnoliento pero despierto para que aprenda a volver a dormirse, luz baja, sin pantallas ni juegos energéticos antes de dormir y diferenciar el día de la noche con juego y luz durante el día (Cleveland Clinic).
+- Seguir siempre las prácticas de sueño seguro de la sección "Sueño y descanso", incluso en las noches difíciles (boca arriba, superficie firme, sin objetos sueltos).
+- Si la fase no mejora o algo parece distinto, consultar con el pediatra. Las decisiones sobre métodos de entrenamiento del sueño se conversan con el pediatra; este documento no recomienda uno.
 
 ---
 
