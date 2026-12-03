@@ -63,6 +63,12 @@ MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 # Modelo de respaldo: solo se usa si el principal responde "modelo no encontrado"
 # (p. ej. porque se retiró). Vacío = sin respaldo.
 MODEL_FALLBACK = os.environ.get("ANTHROPIC_MODEL_FALLBACK", "claude-opus-5-5")
+# Sonnet 5.5 corre con "adaptive thinking" por defecto, lo que añade varios segundos
+# antes del primer texto. Para un chat conversacional se usa el nivel mínimo de
+# pensamiento ("between_tools") y esfuerzo medio. Se puede ajustar sin tocar código:
+# THINKING_EFFORT = low | medium | high ; THINKING_MODE = between_tools | off
+THINKING_EFFORT = os.environ.get("THINKING_EFFORT", "medium")
+THINKING_MODE = os.environ.get("THINKING_MODE", "between_tools")
 # [ANALÍTICA] Modelo pequeño y barato solo para clasificar el tema de cada pregunta.
 CLASSIFIER_MODEL = os.environ.get("CLASSIFIER_MODEL", "claude-haiku-4-5")
 
@@ -2412,8 +2418,18 @@ def chat():
             modelos = [MODEL]
             if MODEL_FALLBACK and MODEL_FALLBACK != MODEL:
                 modelos.append(MODEL_FALLBACK)
+            _sin_params_pensamiento = False
             for idx, modelo in enumerate(modelos):
                 create_kwargs["model"] = modelo
+                # Parámetros de latencia solo para el modelo principal; el de respaldo
+                # va con sus valores por defecto para no arriesgar un 400 por parámetros.
+                if modelo == MODEL and THINKING_MODE != "off" and not _sin_params_pensamiento:
+                    create_kwargs["extra_body"] = {
+                        "thinking": {"type": THINKING_MODE},
+                        "output_config": {"effort": THINKING_EFFORT},
+                    }
+                else:
+                    create_kwargs.pop("extra_body", None)
                 try:
                     with anthropic_client.with_options(timeout=55).messages.stream(**create_kwargs) as stream:
                         for texto in stream.text_stream:
@@ -2433,6 +2449,14 @@ def chat():
                             logger.exception("No se pudo revisar stop_reason de la respuesta")
                     break
                 except (anthropic.NotFoundError, anthropic.BadRequestError) as e_modelo:
+                    # Si el 400 vino por los parámetros de pensamiento/esfuerzo, se reintenta
+                    # el mismo modelo sin ellos antes de pasar al modelo de respaldo.
+                    if (isinstance(e_modelo, anthropic.BadRequestError) and not reply_text
+                            and "extra_body" in create_kwargs and not _sin_params_pensamiento):
+                        logger.error("parametros_pensamiento_rechazados: %s", str(e_modelo)[:300])
+                        _sin_params_pensamiento = True
+                        modelos.insert(idx + 1, modelo)
+                        continue
                     es_modelo = isinstance(e_modelo, anthropic.NotFoundError) or "model" in str(e_modelo).lower()
                     if es_modelo and not reply_text and idx < len(modelos) - 1:
                         logger.error("modelo_no_disponible modelo=%s -> probando respaldo %s",
