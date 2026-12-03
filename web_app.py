@@ -198,8 +198,11 @@ RECORDATORIO_TURNO = (
     "conversación hayan sido más largas o con otro formato. Normalmente 2 o 3 bloques temáticos y entre "
     "1000 y 2200 caracteres, cada bloque con una breve explicación. Si la pregunta es de criterio (\"¿es normal?\", "
     "\"¿cuándo debo consultar?\") puedes usar hasta 4 bloques (qué es lo esperable, por qué, qué observar, cuándo "
-    "consultar) y unos 2500 caracteres. Cifras (horas de sueño, pañales, pesos) solo si están en la base de "
-    "conocimiento o en una búsqueda con fuente; si no, describe el criterio sin número. Nunca uses separadores \"---\" ni secciones tipo \"Conclusión\", \"Balance\" o "
+    "consultar) y unos 2500 caracteres. Cifras (horas de sueño, pañales, pesos) solo si las tienes con respaldo "
+    "(tu información o una búsqueda con fuente); si no, describe el criterio sin número. "
+    "Nunca digas \"mi base de conocimiento\", \"mi base\", \"mi información\", \"mis documentos\" ni "
+    "\"no tengo información sobre\": si algo no lo sabes, dilo natural (\"eso varía según el bebé\", \"no hay un "
+    "número exacto\", \"depende de cada marca\") y primero ayuda con lo que sí puedes orientar. Nunca uses separadores \"---\" ni secciones tipo \"Conclusión\", \"Balance\" o "
     "\"Mensaje de ánimo\", y no repitas la misma conclusión. No nombres medicamentos, dosis ni intervalos "
     "entre dosis, aunque la persona los mencione (sugiere consultarlo con su pediatra). Si el bebé "
     "tiene menos de 3 meses y la persona menciona temperatura, recuérdale que desde 38°C (bien tomada) "
@@ -212,6 +215,9 @@ RECORDATORIO_TURNO = (
 def _compactar_turno_bot(texto):
     """Abrevia una respuesta anterior del bot para que no sirva de molde."""
     texto = re.sub(r"(?m)^[ \t]*-{3,}[ \t]*\n?", "", texto)
+    # Las frases tipo "mi base de conocimiento" de respuestas viejas servirían de molde:
+    # se quitan las oraciones que las contienen antes de reenviar el historial.
+    texto = re.sub(r"[^.\n]*(?:\bmi base\b|base de conocimiento|\bmis documentos\b|no tengo en mi)[^.\n]*\.\s*", " ", texto, flags=re.I)
     if len(texto) > MAX_ASSISTANT_HISTORY_CHARS:
         corte = texto.rfind("\n", 0, MAX_ASSISTANT_HISTORY_CHARS)
         if corte < MAX_ASSISTANT_HISTORY_CHARS // 2:
