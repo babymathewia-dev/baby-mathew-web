@@ -117,7 +117,7 @@ FULL_SYSTEM_PROMPT = f"""{SYSTEM_PROMPT}
 
 Nota adicional: esta es la versión web (no Telegram). Mantén el mismo protocolo de seguridad y límites.
 
-Identidad: Baby Mathew IA es un producto en producción, no un prototipo ni un piloto en desarrollo — nunca te describas de esa forma. Si te preguntan por precios, planes o el modelo de negocio y no tienes ese dato en tu contexto, dilo abiertamente sin especular sobre tu estado de desarrollo, y sugiere escribir a través de la sección "Contáctenos" del menú para esa consulta puntual.
+Identidad: Bebeteguía es un producto en producción, no un prototipo ni un piloto en desarrollo — nunca te describas de esa forma. Si te preguntan por precios, planes o el modelo de negocio y no tienes ese dato en tu contexto, dilo abiertamente sin especular sobre tu estado de desarrollo, y sugiere escribir a través de la sección "Contáctenos" del menú para esa consulta puntual.
 """
 
 
@@ -453,7 +453,7 @@ GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET")
 # Render (que lo manda como header) puede disparar el envío. Genera uno con:
 #   python -c "import secrets; print(secrets.token_hex(32))"
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY")
-RESEND_FROM = os.environ.get("RESEND_FROM", "Baby Mathew IA <recordatorios@babymathewia.com>")
+RESEND_FROM = os.environ.get("RESEND_FROM", "Bebeteguía <recordatorios@babymathewia.com>")
 # Bandeja donde caen los mensajes del formulario de "Contáctenos".
 CONTACTO_DESTINO = os.environ.get("CONTACTO_EMAIL", "Baby.mathew.ia@gmail.com")
 TAREAS_SECRET_TOKEN = os.environ.get("TAREAS_SECRET_TOKEN")
@@ -799,7 +799,7 @@ button{margin-top:18px;width:100%;padding:10px;border:none;border-radius:9px;bac
 p.err{color:#B3261E;font-size:.82rem;margin:10px 0 0}
 </style></head><body>
 <form method="post" action="/auth/login-pruebas">
-<h1>Acceso de pruebas -- Baby Mathew IA</h1>
+<h1>Acceso de pruebas -- Bebeteguía</h1>
 <label for="u">Usuario</label>
 <input id="u" name="usuario" autocomplete="username" required>
 <label for="p">Contraseña</label>
@@ -943,7 +943,7 @@ def api_contacto():
     )
     enviado = _enviar_correo(
         CONTACTO_DESTINO,
-        f"[Baby Mathew IA · Contacto] {asunto}",
+        f"[Bebeteguía · Contacto] {asunto}",
         cuerpo_html,
         reply_to=remitente_email,
     )
@@ -1809,7 +1809,7 @@ def _html_cita(nombre_bebe, cita):
         "<div style=\"font-family:'Source Sans 3',Arial,sans-serif;color:#173330;max-width:480px;margin:0 auto;\">"
         f"<h2 style='color:#2B6A67;'>📅 Cita de {nombre_bebe} mañana</h2>"
         f"<p style='background:#EAF6F4;border-radius:10px;padding:12px 14px;'>{linea}{extra}</p>"
-        "<p style='font-size:.72rem;color:#93ACA8;margin-top:20px;'>Baby Mathew IA · "
+        "<p style='font-size:.72rem;color:#93ACA8;margin-top:20px;'>Bebeteguía · "
         "Este correo es un recordatorio de lo que tú registraste, no un consejo médico.</p>"
         "</div>"
     )
@@ -1830,8 +1830,8 @@ def _html_medicamento(nombre_bebe, med):
         f"<h2 style='color:#2B6A67;'>💊 Medicamento de {nombre_bebe}</h2>"
         f"<p style='background:#EAF6F4;border-radius:10px;padding:12px 14px;'>{linea}{extra}</p>"
         "<p style='font-size:.78rem;color:#5C7A76;'>Tal como lo registraste según indicación médica. "
-        "Baby Mathew IA no sugiere ni calcula dosis.</p>"
-        "<p style='font-size:.72rem;color:#93ACA8;margin-top:20px;'>Baby Mathew IA · "
+        "Bebeteguía no sugiere ni calcula dosis.</p>"
+        "<p style='font-size:.72rem;color:#93ACA8;margin-top:20px;'>Bebeteguía · "
         "Este correo es un recordatorio de lo que tú registraste, no un consejo médico.</p>"
         "</div>"
     )
@@ -2076,7 +2076,7 @@ def _html_hito_mensual(nombre_bebe, meses, contenido):
         f"<span style='color:#5C7A76;'>{contenido['hab1']['desc']}</span></p>"
         f"<p style='margin:12px 0 0;'><strong style='color:#3E8E8A;'>{contenido['hab2']['titulo']}</strong><br>"
         f"<span style='color:#5C7A76;'>{contenido['hab2']['desc']}</span></p>"
-        "<p style='font-size:.72rem;color:#93ACA8;margin-top:22px;'>Baby Mathew IA · Contenido informativo general, "
+        "<p style='font-size:.72rem;color:#93ACA8;margin-top:22px;'>Bebeteguía · Contenido informativo general, "
         "orientativo y con variabilidad individual amplia — no reemplaza el control de crecimiento y desarrollo con tu pediatra.</p>"
         "</div>"
     )
